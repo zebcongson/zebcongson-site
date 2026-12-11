@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeb Congson · Mechanical Engineering</title>
+<meta name="description" content="Zeb Congson, mechanical engineering student at UC Berkeley. Projects in product design, assistive devices and combat robotics.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1d1d1b;
+    --muted: #6b6a66;
+    --line: #e4e2dc;
+    --card: #ffffff;
+    --accent: #2f6fdf;
+    --tag: #eef3fd;
+    --max: 1040px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514;
+      --text: #ecebe7;
+      --muted: #9d9b95;
+      --line: #2c2b29;
+      --card: #1c1c1a;
+      --accent: #7aa5f0;
+      --tag: #1f2a3d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-weight: 700; color: var(--text); }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  .intro { padding: 88px 0 64px; }
+  .intro h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .intro .sub { font-size: 20px; color: var(--muted); margin: 0 0 24px; }
+  .intro p { max-width: 620px; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px;
+    border: 1px solid var(--line); color: var(--text); font-size: 15px; font-weight: 500;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: 0.85; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 28px; letter-spacing: -0.01em; }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .project {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .project .img {
+    aspect-ratio: 4 / 3; background: var(--line);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 14px;
+  }
+  .project .img img { width: 100%; height: 100%; object-fit: cover; }
+  .project .body { padding: 20px 22px 24px; }
+  .project h3 { margin: 0 0 4px; font-size: 20px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .project p { margin: 0 0 14px; font-size: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--tag); color: var(--accent); font-size: 13px; padding: 3px 10px; border-radius: 99px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .item { margin-bottom: 22px; }
+  .item h3 { font-size: 17px; margin: 0; }
+  .item .meta { margin: 2px 0 6px; }
+  .item p { margin: 0; font-size: 16px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills span { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 15px; }
+
+  footer { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+  footer p { color: var(--muted); font-size: 14px; margin-top: 32px; }
+
+  @media (max-width: 720px) {
+    nav a { margin-left: 14px; }
+    .two-col { grid-template-columns: 1fr; gap: 24px; }
+    .intro { padding: 56px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Zeb Congson</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <h1>Hi, I'm Zeb.</h1>
+    <p class="sub">Mechanical engineering student at UC Berkeley</p>
+    <p>I like designing things people actually use, from consumer products and assistive devices to a 1 lb combat robot. Most of my work happens in SolidWorks and Onshape, then on a 3D printer. I'm looking for a mechanical engineering internship for Summer 2027.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="resume.pdf">Resume</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <article class="project">
+          <div class="img">Add photo: sock-slider.jpg</div>
+          <div class="body">
+            <h3>Sock Slider</h3>
+            <div class="meta">Assistive tech design club · In progress</div>
+            <p>A sock aid for people who have trouble bending down. The sock wraps around two hinged handles that swing open to stretch it, lock in place so a foot can slide in, then release with a second pull. I'm designing the hinge and push-to-release latch system.</p>
+            <div class="tags"><span class="tag">Onshape</span><span class="tag">Mechanism design</span><span class="tag">Accessibility</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="img">Add photo: spinnerella.jpg</div>
+          <div class="body">
+            <h3>Spinnerella</h3>
+            <div class="meta">Combat Robotics · 3-person team · In progress</div>
+            <p>A 1 lb vertical spinner combat robot. I lead the CAD and assembly and own the overall layout and form factor. The hardest part was balancing weight: deciding where thicker walls were worth the grams and reshaping parts to use every bit of the weight budget.</p>
+            <div class="tags"><span class="tag">Onshape</span><span class="tag">Weight optimization</span><span class="tag">Electronics</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="img">Add photo: wind-turbine.jpg</div>
+          <div class="body">
+            <h3>Mini Wind Turbine</h3>
+            <div class="meta">ENGIN 26 · Class project</div>
+            <p>A 16-inch 3D-printed wind turbine with a tower inspired by the Eiffel Tower's geometry. I shaped the blades for better aerodynamics and used FEA to check tower deflection and structural strength.</p>
+            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">FEA</span><span class="tag">3D printing</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap two-col">
+      <div>
+        <h2>Experience</h2>
+        <div class="item">
+          <h3>Combat Robotics at Berkeley</h3>
+          <div class="meta">1 lb team · Jan 2026 – present</div>
+          <p>CAD lead on a 3-person team building a vertical spinner for competition.</p>
+        </div>
+        <div class="item">
+          <h3>TeaZenTea</h3>
+          <div class="meta">Shift lead · June 2025 – Aug 2026</div>
+          <p>Ran shifts at a busy boba shop serving 1,000+ customers a week.</p>
+        </div>
+        <div class="item">
+          <h3>UC Berkeley</h3>
+          <div class="meta">B.S. Mechanical Engineering · Expected June 2029</div>
+          <p>Valedictorian, Deer Valley High School (2025).</p>
+        </div>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <div class="skills">
+          <span>SolidWorks</span><span>Onshape</span><span>3D printing</span><span>FEA</span>
+          <span>MATLAB</span><span>Python</span><span>Soldering</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p style="color:var(--text);font-size:17px;margin:0 0 20px;">Always happy to talk about internships, projects, or boba.</p>
+    <div class="buttons" style="margin-top:0">
+      <a class="btn primary" href="mailto:zeb@zebcongson.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>
+      <a class="btn" href="resume.pdf">Resume</a>
+    </div>
+    <p>© 2026 Zeb Congson</p>
+  </div>
+</footer>
+
+</body>
+</html>
