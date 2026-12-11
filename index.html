@@ -51,10 +51,13 @@
   nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
   nav a:hover { color: var(--text); text-decoration: none; }
 
-  .intro { padding: 88px 0 64px; }
+  .intro { padding: 88px 24px 64px; }
   .intro h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
   .intro .sub { font-size: 20px; color: var(--muted); margin: 0 0 24px; }
+  .intro { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
   .intro p { max-width: 620px; }
+  .intro .photo img { width: 100%; border-radius: 12px; display: block; }
+  @media (max-width: 720px) { .intro { grid-template-columns: 1fr; } .intro .photo { max-width: 280px; } }
   .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
   .btn {
     display: inline-block; padding: 10px 18px; border-radius: 8px;
@@ -76,7 +79,10 @@
     display: flex; align-items: center; justify-content: center;
     color: var(--muted); font-size: 14px;
   }
-  .project .img img { width: 100%; height: 100%; object-fit: cover; }
+  .project .img { position: relative; overflow: hidden; }
+  .project .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .project .img.cad { background: #fff; }
+  .project .img.cad img { inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
   .project .body { padding: 20px 22px 24px; }
   .project h3 { margin: 0 0 4px; font-size: 20px; }
   .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
@@ -98,7 +104,7 @@
   @media (max-width: 720px) {
     nav a { margin-left: 14px; }
     .two-col { grid-template-columns: 1fr; gap: 24px; }
-    .intro { padding: 56px 0 40px; }
+    .intro { padding: 56px 24px 40px; }
   }
 </style>
 </head>
@@ -117,6 +123,7 @@
 
 <main>
   <div class="wrap intro">
+    <div>
     <h1>Hi, I'm Zeb.</h1>
     <p class="sub">Mechanical engineering student at UC Berkeley</p>
     <p>I like designing things people actually use, from consumer products and assistive devices to a 1 lb combat robot. Most of my work happens in SolidWorks and Onshape, then on a 3D printer. I'm looking for a mechanical engineering internship for Summer 2027.</p>
@@ -124,6 +131,8 @@
       <a class="btn primary" href="#projects">See my projects</a>
       <a class="btn" href="resume.pdf">Resume</a>
     </div>
+    </div>
+    <div class="photo"><img src="images/demo-day/zeb-demo-day-portrait.jpg" alt="Zeb holding the Sock Slider prototype at EnableTech Demo Day"></div>
   </div>
 
   <section id="projects">
@@ -132,17 +141,17 @@
       <div class="projects">
 
         <article class="project">
-          <div class="img">Add photo: sock-slider.jpg</div>
+          <div class="img"><img src="images/sock-slider/sock-slider-prototype-card.jpg" alt="3D-printed Sock Slider prototype holding a sock open, with the hinge and latch module beside it"></div>
           <div class="body">
             <h3>Sock Slider</h3>
-            <div class="meta">Assistive tech design club · In progress</div>
+            <div class="meta">EnableTech · Shown at Demo Day, Fall 2026</div>
             <p>A sock aid for people who have trouble bending down. The sock wraps around two hinged handles that swing open to stretch it, lock in place so a foot can slide in, then release with a second pull. I'm designing the hinge and push-to-release latch system.</p>
             <div class="tags"><span class="tag">Onshape</span><span class="tag">Mechanism design</span><span class="tag">Accessibility</span></div>
           </div>
         </article>
 
         <article class="project">
-          <div class="img">Add photo: spinnerella.jpg</div>
+          <div class="img"><img src="images/spinnerella/spinnerella-angle.jpg" alt="Spinnerella, a 1 lb vertical spinner combat robot with a blue wedge and red and black weapon"></div>
           <div class="body">
             <h3>Spinnerella</h3>
             <div class="meta">Combat Robotics · 3-person team · In progress</div>
@@ -152,12 +161,33 @@
         </article>
 
         <article class="project">
-          <div class="img">Add photo: wind-turbine.jpg</div>
+          <div class="img cad"><img src="images/wind-turbine/wind-turbine-fea-displacement.jpg" alt="SolidWorks FEA displacement plot of the Eiffel Tower inspired turbine tower"></div>
           <div class="body">
             <h3>Mini Wind Turbine</h3>
             <div class="meta">ENGIN 26 · Class project</div>
             <p>A 16-inch 3D-printed wind turbine with a tower inspired by the Eiffel Tower's geometry. I shaped the blades for better aerodynamics and used FEA to check tower deflection and structural strength.</p>
             <div class="tags"><span class="tag">SolidWorks</span><span class="tag">FEA</span><span class="tag">3D printing</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="img"><img src="images/wheelbeback/wheelbeback-on-bike.jpg" alt="WheelBeBack alarm lock mounted on a bike frame"></div>
+          <div class="body">
+            <h3>WheelBeBack</h3>
+            <div class="meta">ME 100 (Electronics for IoT) · 2-person team · Fall 2026</div>
+            <p>A bike U-lock with a built-in alarm. An IMU and a tamper wire in the lock sense when someone moves the bike or cuts the lock, and a speaker goes off. I built the receiver: a second ESP32 that gets alerts from the lock over ESP-NOW and buzzes a vibration motor. I also built the web app that sends a push alert to your phone and lets you arm or disarm the lock.</p>
+            <div class="tags"><span class="tag">ESP32</span><span class="tag">MicroPython</span><span class="tag">ESP-NOW</span><span class="tag">Web app</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="img"><img src="images/game/wicked-cat-trick-title.jpg" alt="Wicked Cat Trick title screen"></div>
+          <div class="body">
+            <h3>Wicked Cat Trick</h3>
+            <div class="meta">Game Design &amp; Development at Cal · Team project</div>
+            <p>A 2D platformer made in Unity with a team, where you play a cat using ability cards like teleport, jump and low gravity. I wrote gameplay scripts and worked on the game's design.</p>
+            <p><a href="https://fishyyyyyyyyy9.itch.io/wicked-cat-trick">Play it on itch.io &rarr;</a></p>
+            <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Game design</span></div>
           </div>
         </article>
 
